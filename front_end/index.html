@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lan="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Frontend</title>
+    
+</head>
+<body>
+    <h1>Frontend Connected to Backend</h1>
+    <p id="message">Waiting for response...</p>
+    <script>
+        fetch('http://127.0.0.1:5000/api/hello')
+            .then(response =>{
+                if (!response.ok) 
+                    throw new Error('Network response was not ok ' + response.statusText);
+            return response.json();
+            })
+            .then(data => {
+                document.getElementById('message').textContent = data.message;
+                console.log("status 200 :connection successful");
+            })
+            .catch(error => {
+                document.getElementById('message').textContent = 'Error connecting to backend';
+                console.error('There has been a problem with your fetch operation:', error);
+              
+            });
+    </script>
+</body>
+</html>
